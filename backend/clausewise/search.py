@@ -10,7 +10,7 @@ from .store import FoundChunk, clauses_named, keyword_chunks, nearest_chunks, sa
 MAX_CHARS = 13000       # about 3,200 tokens; found every expected page in evals (9000 missed 3 of 20)
 WHOLE_CLAUSE_CHUNKS = 3  # a clause of up to this many chunks is read in full
 CANDIDATES = 10
-TOPIC_CHUNKS = 3         # of each topic below, always read: a waiting period often has two versions
+TOPIC_CHUNKS = 4         # of each topic below, always read: a waiting period often has two versions
 TABLE_ROWS_FOR = 2       # for the best clauses that have a row in the plan table, read it too
 
 # People and policies use different words for the same thing.
@@ -28,6 +28,8 @@ POLICY_WORDS = {
     r"\b(increase|raise)\b.*\b(cover|coverage|sum|amount)\b": "enhancement of sum insured",
     r"\b(alive|survive|survives|outlive|outlives)\b|\bend of (the|my) (term|policy)\b":
         "maturity benefit and survival benefit payable on the maturity date",
+    r"\b(alive|survive|survives|outlive|outlives)\b":
+        "the life insured survives till maturity: no benefit is payable and the policy terminates",
     r"\bsuicide|\bown life\b": "suicide exclusion within 12 months",
     r"\bayurved|\bhomeopath|\bunani\b": "AYUSH treatment",
 }

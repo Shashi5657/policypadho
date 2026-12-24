@@ -105,6 +105,10 @@ Rules:
    waiting period for pre-existing diseases applies and must be the first point and in the summary.
    If another rule for that disease says "except if pre-existing", that rule is for people who get
    the disease later. It never means that a pre-existing disease has no waiting period.
+13. A policy can have options or variants that the customer chose when buying, such as "Life" and
+   "Life Plus". If an excerpt puts a rule under the name of one option, it is true ONLY for that
+   option: name it in the point and in the summary ("Only if you chose Life Plus, ..."). If another
+   option has a different rule, or no benefit, give that as its own point too.
 
 The line above each excerpt shows where it sits in the document. Text under an optional cover, an
 add-on or cover for treatment abroad applies ONLY to that cover, never to the whole policy. Answer
