@@ -200,6 +200,8 @@ def _prompt(chunks: list[FoundChunk], question: str) -> str:
 PLAN_TABLE = re.compile(r"plan chart|schedule of benefits|benefits? (?:table|chart)", re.IGNORECASE)
 PLANS_DIFFER = "This is not the same for every plan. Find the column of your own plan on this page."
 PLANS_DIFFER_SUMMARY = "This depends on your plan. Here is what the policy says:"
+OPTIONS_DIFFER = "Not every option pays this: here, nothing is paid if you survive. Check which option you have."
+OPTIONS_DIFFER_SUMMARY = "This depends on the option you chose when buying. Here is what the policy says:"
 
 
 def _is_plan_row(chunk: FoundChunk) -> bool:
@@ -365,6 +367,28 @@ CLAIMS_ABSENCE = re.compile(
 )
 
 
+PAID_AT_THE_END = re.compile(r"\bmaturity benefit\b|\bsurviv", re.IGNORECASE)
+NOTHING_AT_THE_END = re.compile(
+    r"[^.;]*\bsurviv[^.;]{0,120}\bno (?:additional |maturity |survival )?benefits? (?:is|are|shall be|will be) payable"
+    r"|\bno maturity benefit (?:is|shall be|will be) (?:payable|provided)[^.;]*",
+    re.IGNORECASE,
+)
+
+
+def _add_option_without_payment(points: list[Point], chunks: list[FoundChunk]) -> list[Point]:
+    """Term policies often return the premiums with one option only, but the AI says "Yes, you get
+    your money back". So if the policy also says that nothing is paid, that clause is always shown.
+    """
+    if any(NOTHING_AT_THE_END.search(p.quote) for p in points):
+        return points
+    if any(PAID_AT_THE_END.search(p.quote) for p in points):
+        for chunk in chunks:
+            if match := NOTHING_AT_THE_END.search(" ".join(chunk.text.split())):
+                quote = match[0].strip()
+                return [*points, Point("exclusion", OPTIONS_DIFFER, chunk.page, chunk.heading, quote)]
+    return points
+
+
 def check_reply(reply: ModelAnswer, chunks: list[FoundChunk]) -> Answer:
     """Do not trust the AI: keep a point only if its quote is really in the policy."""
     if reply.status == "not_found":
@@ -378,8 +402,10 @@ def check_reply(reply: ModelAnswer, chunks: list[FoundChunk]) -> Answer:
     if not points:
         return Answer("unverified", UNVERIFIED, removed_points=removed)
     points = [p for p in points if not CLAIMS_ABSENCE.search(p.text)] or points
-    points = _add_plan_differences(points, chunks)
-    if any(p.text == PLANS_DIFFER for p in points):
+    points = _add_option_without_payment(_add_plan_differences(points, chunks), chunks)
+    if any(p.text == OPTIONS_DIFFER for p in points):
+        summary = OPTIONS_DIFFER_SUMMARY
+    elif any(p.text == PLANS_DIFFER for p in points):
         # The summary may name a plan or give one limit as if it were true for all.
         summary = PLANS_DIFFER_SUMMARY
     elif removed or CLAIMS_ABSENCE.search(reply.summary):

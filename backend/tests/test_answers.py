@@ -1,5 +1,5 @@
 from clausewise.answers import (
-    PLANS_DIFFER, PLANS_DIFFER_SUMMARY,
+    OPTIONS_DIFFER, OPTIONS_DIFFER_SUMMARY, PLANS_DIFFER, PLANS_DIFFER_SUMMARY,
     NOT_FOUND, UNVERIFIED, ModelAnswer, ModelPoint, check_reply, find_quote,
 )
 from clausewise.llm import LLM
@@ -192,3 +192,20 @@ def test_plan_warning_is_added_even_when_another_point_was_removed():
     answer = check_reply(reply(point(1, "incurred upto 180 days"), invented), PLAN_CHUNKS)
     assert answer.removed_points == 1
     assert (answer.summary, answer.points[-1].text) == (PLANS_DIFFER_SUMMARY, PLANS_DIFFER)
+
+
+NO_PAYMENT = "In case the Life Insured survives till Date of\nMaturity of Policy, no additional benefit is payable, and the Policy ends."
+PAYMENT = "a) Life Promise Plus\n100% of the Total Premiums Paid shall be payable, provided the Life Insured survives"
+
+
+def test_an_option_that_pays_nothing_is_shown_even_if_the_ai_overlooks_it():
+    chunks = [FoundChunk(0, 4, "Option 1", NO_PAYMENT), FoundChunk(1, 20, "IV. Maturity Benefit", PAYMENT)]
+    paid, nothing = point(2, "provided the Life Insured survives"), point(1, "no additional benefit is payable")
+    answer = check_reply(reply(paid, summary="Yes, you get it all back."), chunks)
+    assert answer.summary == OPTIONS_DIFFER_SUMMARY
+    assert (answer.points[-1].text, answer.points[-1].page) == (OPTIONS_DIFFER, 4)
+    assert "no additional benefit is payable" in answer.points[-1].quote
+    # Nothing to add if no option is without payment, or the question is about something else.
+    assert len(check_reply(reply(paid), chunks[1:] * 2).points) == 1
+    assert len(check_reply(reply(nothing), chunks).points) >= 1
+    assert len(check_reply(reply(point(1, "covered up to INR 2,00,000")), [CHUNKS[0], chunks[0]]).points) == 1
