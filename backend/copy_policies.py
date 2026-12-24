@@ -12,8 +12,8 @@ import sys
 import psycopg
 from pgvector.psycopg import register_vector
 
-from clausewise.settings import DATABASE_URL
-from clausewise.store import SCHEMA
+from policypadho.settings import DATABASE_URL
+from policypadho.store import SCHEMA
 
 LISTED = "SELECT id FROM documents WHERE token_hash IS NULL"
 TABLES = {

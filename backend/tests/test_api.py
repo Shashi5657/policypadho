@@ -6,8 +6,8 @@ import re
 import pytest
 from sample_pdfs import RESUME, SAMPLE_POLICY, make_pdf
 
-from clausewise import store
-from clausewise.answers import ModelAnswer, ModelPoint
+from policypadho import store
+from policypadho.answers import ModelAnswer, ModelPoint
 
 
 def knee_answer(prompt: str) -> ModelAnswer:

@@ -16,7 +16,7 @@ from .pdf_reader import Page
 
 NOT_INSURANCE = (
     "This does not look like an insurance document. "
-    "ClauseWise only accepts insurance policies and related documents from an insurer."
+    "PolicyPadho only accepts insurance policies and related documents from an insurer."
 )
 
 INSURANCE_TERMS = [

@@ -16,7 +16,7 @@ from .llm import default_llm
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # so the rupee sign prints on Windows
-    parser = argparse.ArgumentParser(prog="clausewise")
+    parser = argparse.ArgumentParser(prog="policypadho")
     commands = parser.add_subparsers(dest="command", required=True)
 
     add = commands.add_parser("add", help="add a listed policy from a PDF")
@@ -65,13 +65,13 @@ def _list(_args) -> None:
     for p in policies:
         print(f"{p['insurer']} - {p['title']} ({p['category']}, {p['page_count']} pages)")
     if not policies:
-        print("No policies yet. Add one with: uv run clausewise add ...")
+        print("No policies yet. Add one with: uv run policypadho add ...")
 
 
 def _find(name: str):
     matches = [p for p in store.list_policies() if name.lower() in p["title"].lower()]
     if len(matches) != 1:
-        sys.exit(f"Error: {len(matches)} policies match '{name}'. See: uv run clausewise list")
+        sys.exit(f"Error: {len(matches)} policies match '{name}'. See: uv run policypadho list")
     return matches[0]["id"]
 
 

@@ -2,9 +2,9 @@ import pytest
 from conftest import FakeLLM
 from sample_pdfs import NEWS_ARTICLE, RECIPE, RENTAL_AGREEMENT, RESUME, SAMPLE_POLICY, make_pdf
 
-from clausewise.errors import DocumentRejected, LLMError
-from clausewise.guard import check_is_insurance
-from clausewise.pdf_reader import read_pages
+from policypadho.errors import DocumentRejected, LLMError
+from policypadho.guard import check_is_insurance
+from policypadho.pdf_reader import read_pages
 
 
 def test_policy_is_accepted():

@@ -7,7 +7,7 @@ import { AppProvider } from "@/components/app-provider";
 import { THEME_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  title: "ClauseWise: ask your insurance policy",
+  title: "PolicyPadho: ask your insurance policy",
   description:
     "Ask a question about an insurance policy in plain language and see the exact page and clause behind the answer.",
 };

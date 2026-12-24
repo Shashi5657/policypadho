@@ -13,7 +13,7 @@ export function Logo() {
         <path d="M8 12h12M8 21h8" className="stroke-ground" strokeWidth="2" opacity=".6" />
         <path d="M7 16.5h14" stroke="#eec900" strokeWidth="4" />
       </svg>
-      <span className="max-[430px]:sr-only">ClauseWise</span>
+      <span className="max-[430px]:sr-only">PolicyPadho</span>
     </Link>
   );
 }

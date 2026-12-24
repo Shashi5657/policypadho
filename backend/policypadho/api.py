@@ -23,7 +23,7 @@ from .settings import (
     UPLOAD_LIFETIME_MINUTES,
 )
 
-log = logging.getLogger("clausewise")
+log = logging.getLogger("policypadho")
 NO_QUESTIONS_LEFT = "You have used today's free questions. Add your own free API key to continue."
 
 
@@ -34,7 +34,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="ClauseWise", lifespan=lifespan)
+app = FastAPI(title="PolicyPadho", lifespan=lifespan)
 
 # ---------- errors: one place decides the status code of each kind ----------
 

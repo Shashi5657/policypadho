@@ -1,9 +1,9 @@
-from clausewise.answers import (
+from policypadho.answers import (
     OPTIONS_DIFFER, OPTIONS_DIFFER_SUMMARY, PLANS_DIFFER, PLANS_DIFFER_SUMMARY,
     NOT_FOUND, UNVERIFIED, ModelAnswer, ModelPoint, check_reply, find_quote,
 )
-from clausewise.llm import LLM
-from clausewise.store import FoundChunk
+from policypadho.llm import LLM
+from policypadho.store import FoundChunk
 
 CHUNKS = [
     FoundChunk(0, 8, "3.2 Joint Replacement", "Knee replacement surgery is covered up to INR\n2,00,000."),
@@ -88,8 +88,8 @@ def test_claim_that_there_is_no_waiting_period_is_not_shown():
 def test_stream_waits_when_the_ai_is_busy_for_a_moment(monkeypatch):
     from conftest import FakeLLM
 
-    from clausewise import answers
-    from clausewise.errors import LLMLimitError
+    from policypadho import answers
+    from policypadho.errors import LLMLimitError
 
     waited = []
     monkeypatch.setattr(answers.time, "sleep", waited.append)
@@ -110,7 +110,7 @@ def test_stream_waits_when_the_ai_is_busy_for_a_moment(monkeypatch):
 def test_empty_reply_is_asked_again_with_less_thinking(monkeypatch):
     from conftest import FakeLLM
 
-    from clausewise import answers
+    from policypadho import answers
 
     monkeypatch.setattr(answers, "find_relevant", lambda *_: CHUNKS)
     efforts = []
@@ -128,7 +128,7 @@ def test_empty_reply_is_asked_again_with_less_thinking(monkeypatch):
 
 
 def test_ai_is_told_where_unusual_words_are():
-    from clausewise.answers import _word_places
+    from policypadho.answers import _word_places
 
     filler = [FoundChunk(1, 1, "Benefits", "The insurer pays for surgery in a hospital.")] * 6
     table = FoundChunk(2, 29, "Waiting Periods", "Gout | Cataract and disorders of lens | Hernia")

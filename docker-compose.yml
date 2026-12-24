@@ -3,6 +3,7 @@
 #
 # The database is PostgreSQL with the pgvector add-on already installed.
 # Port 5433, because the PostgreSQL installed on this machine already uses 5432.
+name: clausewise  # the project's first name: the stored database belongs to it, so don't change it
 services:
   db:
     image: pgvector/pgvector:pg17

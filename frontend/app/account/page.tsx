@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Account } from "@/components/account";
 import { getPolicies } from "@/lib/server-api";
 
-export const metadata: Metadata = { title: "Account | ClauseWise" };
+export const metadata: Metadata = { title: "Account | PolicyPadho" };
 export const dynamic = "force-dynamic";
 
 export default async function AccountPage({ searchParams }: { searchParams: Promise<{ why?: string }> }) {

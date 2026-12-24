@@ -4,9 +4,9 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
-from clausewise import api, limits, store
-from clausewise.api import app, default_llm
-from clausewise.guard import DocumentCheck
+from policypadho import api, limits, store
+from policypadho.api import app, default_llm
+from policypadho.guard import DocumentCheck
 
 
 class FakeLLM:

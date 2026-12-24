@@ -1,8 +1,8 @@
 import pytest
 
-from clausewise import search, store
-from clausewise.clauses import Chunk
-from clausewise.embeddings import embed_chunks
+from policypadho import search, store
+from policypadho.clauses import Chunk
+from policypadho.embeddings import embed_chunks
 
 FILLER = [Chunk(1, f"1.{n}. Terms", f"The company will pay as per rule {n} in the first year.") for n in range(30)]
 WAIT = "1. Waiting Periods > b. Specified Disease"

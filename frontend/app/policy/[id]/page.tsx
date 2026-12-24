@@ -10,7 +10,7 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const policy = await getPolicy((await params).id);
-  return { title: policy ? `${policy.insurer}, ${policy.title} | ClauseWise` : "ClauseWise" };
+  return { title: policy ? `${policy.insurer}, ${policy.title} | PolicyPadho` : "PolicyPadho" };
 }
 
 export default async function PolicyPage({ params }: Props) {

@@ -6,7 +6,7 @@ class UserFacingError(Exception):
 
 
 class DocumentRejected(UserFacingError):
-    """The file is not something ClauseWise should answer questions about."""
+    """The file is not something PolicyPadho should answer questions about."""
 
 
 class LLMError(UserFacingError):

@@ -16,7 +16,7 @@ class LimitReached(UserFacingError):
 
 def network_key(ip: str) -> str:
     # A hash, so no list of visitors' addresses is kept.
-    return hashlib.sha256(f"clausewise:{ip}".encode()).hexdigest()[:24]
+    return hashlib.sha256(f"policypadho:{ip}".encode()).hexdigest()[:24]
 
 
 def use(limits: dict[str, int], message: str) -> None:

@@ -7,9 +7,9 @@ import httpx
 import openai
 import pytest
 
-from clausewise import llm, settings
-from clausewise.errors import LLMError
-from clausewise.guard import DocumentCheck
+from policypadho import llm, settings
+from policypadho.errors import LLMError
+from policypadho.guard import DocumentCheck
 
 GOOD = '{"kind": "health_insurance"}'
 

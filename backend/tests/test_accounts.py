@@ -4,8 +4,8 @@ import pytest
 from sample_pdfs import RESUME, SAMPLE_POLICY, make_pdf
 from test_api import knee_answer
 
-from clausewise import accounts, library, settings, store
-from clausewise.answers import Answer
+from policypadho import accounts, library, settings, store
+from policypadho.answers import Answer
 
 PASSWORD = "a long test password"
 
@@ -25,9 +25,9 @@ def email():
 
 @pytest.fixture
 def policy_id(database):
-    from clausewise.clauses import split_into_chunks
-    from clausewise.embeddings import embed_chunks
-    from clausewise.pdf_reader import read_pages
+    from policypadho.clauses import split_into_chunks
+    from policypadho.embeddings import embed_chunks
+    from policypadho.pdf_reader import read_pages
 
     chunks = split_into_chunks(read_pages(make_pdf(SAMPLE_POLICY)))
     document_id, _ = store.save_document(
@@ -104,7 +104,7 @@ def test_visitor_gets_two_questions_and_an_account_gets_more(client, email, poli
 def test_own_key_has_no_limit_and_is_only_sent_to_a_known_provider(client, policy_id, monkeypatch):
     from conftest import FakeLLM
 
-    from clausewise import api
+    from policypadho import api
 
     used = []
     monkeypatch.setattr(
@@ -173,7 +173,7 @@ def test_admin_adds_a_policy_and_a_contact(client, email):
 
 
 def test_a_faked_address_does_not_count_as_a_new_network(client, policy_id, monkeypatch):
-    from clausewise import limits
+    from policypadho import limits
 
     monkeypatch.setattr(limits, "FREE_QUESTIONS_NETWORK", 1)
     codes = []

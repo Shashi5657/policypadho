@@ -2,9 +2,9 @@
 
 import pytest
 
-from clausewise.ingest import find_uin
-from clausewise.pdf_reader import Page
-from clausewise.repair import repair_words
+from policypadho.ingest import find_uin
+from policypadho.pdf_reader import Page
+from policypadho.repair import repair_words
 
 
 @pytest.mark.parametrize("broken, right", [

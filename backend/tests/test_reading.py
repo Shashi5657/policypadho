@@ -1,10 +1,10 @@
 import pytest
 from sample_pdfs import SAMPLE_POLICY, make_pdf
 
-from clausewise import pdf_reader
-from clausewise.clauses import MAX_CHARS, is_heading, split_into_chunks
-from clausewise.errors import DocumentRejected
-from clausewise.pdf_reader import Page, read_pages
+from policypadho import pdf_reader
+from policypadho.clauses import MAX_CHARS, is_heading, split_into_chunks
+from policypadho.errors import DocumentRejected
+from policypadho.pdf_reader import Page, read_pages
 
 
 def test_text_keeps_its_page_number():

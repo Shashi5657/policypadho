@@ -7,8 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-from clausewise import store
-from clausewise.search import find_relevant
+from policypadho import store
+from policypadho.search import find_relevant
 
 
 def main() -> None:

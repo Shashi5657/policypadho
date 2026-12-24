@@ -10,10 +10,10 @@ import sys
 import time
 from pathlib import Path
 
-from clausewise import store
-from clausewise.answers import Answer, Point, stream_answer
-from clausewise.errors import LLMError, LLMLimitError
-from clausewise.llm import default_llm
+from policypadho import store
+from policypadho.answers import Answer, Point, stream_answer
+from policypadho.errors import LLMError, LLMLimitError
+from policypadho.llm import default_llm
 
 
 def ask_with_patience(document_id, question):
@@ -52,7 +52,7 @@ def main() -> None:
     cases = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     document_id = next(p["id"] for p in store.list_policies() if p["title"] == cases["policy"])
     logging.basicConfig(format="      ~ %(message)s", stream=sys.stdout)
-    logging.getLogger("clausewise.answers").setLevel(logging.DEBUG)  # shows removed quotes
+    logging.getLogger("policypadho.answers").setLevel(logging.DEBUG)  # shows removed quotes
     only = [w.lower() for w in sys.argv[2:]]
     questions = [q for q in cases["questions"] if not only or any(w in q["question"].lower() for w in only)]
     passed = 0

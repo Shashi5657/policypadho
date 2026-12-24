@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="ClauseWise. Ask your policy, read the clause. A marker highlights the exact sentence on page 4 of a policy and the answer appears." width="100%">
+  <img src="assets/banner.svg" alt="PolicyPadho. Ask your policy, read the clause. A marker highlights the exact sentence on page 4 of a policy and the answer appears." width="100%">
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 A health policy is about 50 pages long. The good news is on page 11, and the waiting period that cancels it is
 on page 28. Most people find that second page when a claim is refused.
 
-A normal chatbot makes this worse: it sounds sure even when it is wrong. **ClauseWise has to prove every point.**
+A normal chatbot makes this worse: it sounds sure even when it is wrong. **PolicyPadho has to prove every point.**
 Code looks up each quote in the policy itself. No matching quote, no point.
 
 <p align="center">
@@ -57,7 +57,7 @@ Code looks up each quote in the policy itself. No matching quote, no point.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/home-dark.png">
-    <img src="assets/home-light.png" alt="The ClauseWise home page" width="100%">
+    <img src="assets/home-light.png" alt="The PolicyPadho home page" width="100%">
   </picture>
 </p>
 
@@ -85,7 +85,7 @@ docker compose --profile full up -d --build
 
 ```bash
 cd backend
-uv run clausewise add samples/sample-policy.pdf --insurer "Example General" --title "Sample Shield"
+uv run policypadho add samples/sample-policy.pdf --insurer "Example General" --title "Sample Shield"
 ```
 
 Try: *"Is knee surgery covered?"* or *"My father is 65. What will he pay?"*
@@ -99,7 +99,7 @@ You also need Node.js 22. Use three terminals:
 docker compose up -d --wait                            # 1. only the database
 
 cd backend                                             # 2. API
-uv run uvicorn clausewise.api:app --port 8000
+uv run uvicorn policypadho.api:app --port 8000
 
 cd frontend                                            # 3. website, http://localhost:3000
 npm install
@@ -115,12 +115,12 @@ npm run dev
 
 ```bash
 cd backend
-uv run clausewise add path/to/policy.pdf --insurer "Insurer" --title "Plan" --source-url "https://..."
+uv run policypadho add path/to/policy.pdf --insurer "Insurer" --title "Plan" --source-url "https://..."
 ```
 
 Policy PDFs belong to the insurers, so they are not in this repository.
 
-**Admin page.** Create an account on the website, then run `uv run clausewise make-admin your@email` and open
+**Admin page.** Create an account on the website, then run `uv run policypadho make-admin your@email` and open
 <http://localhost:3000/admin>.
 
 **Another AI model.** Change these lines in `backend/.env` and restart. No code changes:
@@ -246,7 +246,7 @@ Type keys into the host's own settings page, never into the code.
 ---
 
 <p align="center">
-  <b>ClauseWise explains documents. It doesn't sell, rank or recommend insurance.</b><br>
+  <b>PolicyPadho explains documents. It doesn't sell, rank or recommend insurance.</b><br>
   It isn't connected to any insurer, and an answer is not a final coverage decision.
 </p>
 

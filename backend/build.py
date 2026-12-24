@@ -9,7 +9,7 @@ from pathlib import Path
 
 from fastembed import TextEmbedding
 
-from clausewise.settings import EMBEDDING_MODEL, MODEL_COPY
+from policypadho.settings import EMBEDDING_MODEL, MODEL_COPY
 
 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
     TextEmbedding(EMBEDDING_MODEL, cache_dir=folder)
