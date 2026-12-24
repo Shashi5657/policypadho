@@ -1,0 +1,42 @@
+# Only the database:      docker compose up -d --wait
+# Everything in Docker:   docker compose --profile full up -d --build
+#
+# The database is PostgreSQL with the pgvector add-on already installed.
+# Port 5433, because the PostgreSQL installed on this machine already uses 5432.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: clausewise
+      POSTGRES_PASSWORD: clausewise   # local only; the port is not reachable from other machines
+      POSTGRES_DB: clausewise
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clausewise"]
+      interval: 3s
+      retries: 20
+  api:
+    profiles: [full]
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://clausewise:clausewise@db:5432/clausewise
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", ".venv/bin/python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/info')"]
+      interval: 3s
+      retries: 40
+    # No port on purpose: only the web server can reach the API.
+  web:
+    profiles: [full]
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api: { condition: service_healthy }  # otherwise the first page has no policies
+volumes:
+  db-data:

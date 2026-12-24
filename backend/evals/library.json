@@ -1,0 +1,26 @@
+{
+  "questions": [
+    {"policy": "Super Health Insurance", "question": "I have diabetes. How long do I wait before claiming for it?", "pages": [20], "clauses": ["expiry of 24 months of continuous coverage"]},
+    {"policy": "Super Health Insurance", "question": "After how many months is my wife's delivery covered?", "pages": [21], "clauses": ["Maternity and Related Expenses cover"]},
+    {"policy": "Super Health Insurance", "question": "I changed my mind after buying. Can I return the policy?", "pages": [24], "clauses": ["free look period of 30 days"]},
+    {"policy": "MediCare Premier", "question": "Will they pay for my father's hearing machine?", "pages": [19], "clauses": ["hearing aid every third year"]},
+    {"policy": "MediCare Premier", "question": "I already have high blood pressure. When can I claim for it?", "pages": [36], "clauses": ["Pre-existing Diseases Waiting Period"]},
+    {"policy": "MediCare Premier", "question": "I caught dengue 10 days after buying the policy. Will they pay?", "pages": [34], "clauses": ["within 30 days from the first policy commencement date"]},
+    {"policy": "Activ One", "question": "Do I have to wait before my cataract operation?", "pages": [10], "clauses": ["until the expiry of 24 months"]},
+    {"policy": "Smart Term Plan Plus", "question": "If I take my own life in the first year, what does my family get?", "pages": [32], "clauses": ["within 12 (Twelve) months"]},
+    {"policy": "Smart Term Plan Plus", "question": "I forgot to pay my monthly premium. How many days do I still have?", "pages": [8], "clauses": ["15 (Fifteen) days where You are paying on a monthly basis"]},
+    {"policy": "Smart Term Plan Plus", "question": "I changed my mind after buying. Can I return the policy?", "pages": [[1, 29]], "clauses": []},
+    {"policy": "eShield Next", "question": "If I take my own life in the first year, what does my family get?", "pages": [[8, 35]], "clauses": ["due to suicide"]},
+    {"policy": "eShield Next", "question": "I forgot to pay my monthly premium. How many days do I still have?", "pages": [[8, 22, 32]], "clauses": ["15 days"]},
+    {"policy": "eShield Next", "question": "I changed my mind after buying. Can I return the policy?", "pages": [[1, 8, 37]], "clauses": []},
+    {"policy": "eTouch II", "question": "If I take my own life in the first year, what does my family get?", "pages": [12], "clauses": ["80% of the total premiums paid"]},
+    {"policy": "eTouch II", "question": "I changed my mind after buying. Can I return the policy?", "pages": [[1, 8]], "clauses": []},
+    {"policy": "New Tech-Term", "question": "If I take my own life in the first year, what does my family get?", "pages": [10], "clauses": ["commits suicide at any time within 12 months"]},
+    {"policy": "New Tech-Term", "question": "I forgot to pay my yearly premium. How many days do I still have?", "pages": [7], "clauses": ["grace period of 30 days shall be allowed"]},
+    {"policy": "New Tech-Term", "question": "I changed my mind after buying. Can I return the policy?", "pages": [[1, 5, 10]], "clauses": []},
+    {"policy": "Smart Term Plan Plus", "question": "If I am alive at the end of the term, do I get my money back?", "pages": [22], "clauses": ["No Maturity Benefit is provided for other Plan Variants"]},
+    {"policy": "eShield Next", "question": "If I am alive at the end of the term, do I get my money back?", "pages": [[6, 31]], "clauses": []},
+    {"policy": "eTouch II", "question": "If I am alive at the end of the term, do I get my money back?", "pages": [[8, 12]], "clauses": ["Return of Premium"]},
+    {"policy": "New Tech-Term", "question": "If I am alive at the end of the term, do I get my money back?", "pages": [7], "clauses": ["No Maturity Benefit shall be payable"]}
+  ]
+}

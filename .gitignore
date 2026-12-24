@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.model-cache/
+# Policy PDFs belong to the insurers, so they are not committed
+backend/policies/

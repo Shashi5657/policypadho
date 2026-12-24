@@ -1,0 +1,13 @@
+{
+  "policy": "my: Optima Secure",
+  "questions": [
+    {"question": "Do I have to wait before getting my hernia operated?", "status": ["answered"], "pages": [28, 29], "words": ["24"], "clauses": ["Mastoidectomy Hernia"]},
+    {"question": "Are hearing aids paid for?", "status": ["answered"], "pages": [32], "words": []},
+    {"question": "I am a professional rock climber and got hurt. Am I covered?", "status": ["answered"], "pages": [31], "words": []},
+    {"question": "If I cancel the policy midway do I get money back?", "status": ["answered"], "pages": [36], "words": [], "clauses": ["refund to the Insured a pro-rata premium"]},
+    {"question": "Can I move to another insurance company without losing my waiting period credit?", "status": ["answered"], "pages": [36], "words": ["30", "60"], "clauses": ["port the Policy to other insurers"]},
+    {"question": "My brother is donating a kidney to me. Are his hospital costs paid?", "status": ["answered"], "pages": [13], "words": []},
+    {"question": "How long after discharge are follow-up medicines paid?", "status": ["answered"], "pages": [13, 50], "words": ["180", "not the same for every plan"], "forbidden": ["global", "suraksha", "select"], "clauses": ["180 days 180 days 60 days", "Optima Lite"]},
+    {"question": "How long does the company take to settle a claim?", "status": ["answered"], "pages": [33], "words": ["15"]}
+  ]
+}

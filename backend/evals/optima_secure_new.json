@@ -1,0 +1,9 @@
+{
+  "policy": "my: Optima Secure",
+  "questions": [
+    {"question": "My operation is planned for next month. How early must I tell the company?", "status": ["answered"], "pages": [41], "words": ["48"], "clauses": ["At least 48 hours prior to admission"]},
+    {"question": "I forgot to pay my monthly premium. How many days do I still have?", "status": ["answered"], "pages": [37], "words": ["15"], "clauses": ["Monthly 15 Days"]},
+    {"question": "Will they pay for weight loss surgery?", "status": ["answered"], "pages": [30], "words": ["40", "35", "18"], "clauses": ["greater than or equal to 40"]},
+    {"question": "Is treatment for alcohol addiction paid?", "status": ["answered"], "pages": [31], "words": [], "clauses": ["Treatment for Alcoholism"]}
+  ]
+}

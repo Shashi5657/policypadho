@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* A policy page (paper, ink) and the marker used to read it. */
+@theme {
+  /* The same in both themes. */
+  --color-marker: #ffe14d;
+  --color-marker-deep: #eec900;
+  --color-night: #14163b;
+  --color-pen: #2f43e0;
+  --color-covered: #0b8059;
+  --color-waiting: #4a5cf0;
+  --color-exclusion: #d42650;
+  --color-limit: #c25a08;
+
+  /* These change with the theme, see below. */
+  --color-field: #ffe14d;
+  --color-ground: #ffffff;
+  --color-desk: #f1f1f7;
+  --color-line: #d9dae6;
+  --color-ink: #14163b;
+  --color-ink-soft: #4b4e73;
+  --color-solid: #14163b;
+  --color-on-solid: #ffffff;
+  --color-link: #2438d6;
+
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-doc: "Newsreader Variable", Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* At night the room is dark and only the marker is bright. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-field: #1d2050;
+  --color-ground: #10122b;
+  --color-desk: #1a1c3d;
+  --color-line: #343763;
+  --color-ink: #f1f2ff;
+  --color-ink-soft: #b1b4d6;
+  --color-solid: #ffe14d;
+  --color-on-solid: #14163b;
+  --color-link: #a9b4ff;
+}
+
+/* Paper stays paper: white with dark text, also in the dark theme. */
+.paper {
+  --color-ink: #14163b;
+  --color-ink-soft: #4b4e73;
+  --color-line: #d9dae6;
+  background: #fff;
+  color: #14163b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+button,
+a,
+summary {
+  touch-action: manipulation;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-link);
+  outline-offset: 3px;
+}
+
+/* The highlighter: a background that is drawn from left to right, across wrapped lines. */
+.marked {
+  color: var(--color-night);
+  background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0 60% / 100% 86%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0.05em 0.15em;
+  margin-inline: -0.15em;
+}
+
+.marked-sweep {
+  animation: sweep 0.9s 0.35s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+
+@keyframes sweep {
+  from {
+    background-size: 0% 86%;
+  }
+}
+
+/* Highlight boxes drawn over a real PDF page. */
+.pdf-mark {
+  position: absolute;
+  background: var(--color-marker);
+  mix-blend-mode: multiply;
+  transform-origin: left;
+  animation: grow 0.45s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+  pointer-events: none;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes reading {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The attribute is set before the page is drawn, so the circle starts in the right place. */
+[data-theme-choice="dark"] .theme-circle {
+  transform: translateX(100%);
+}
+[data-theme-choice="system"] .theme-circle {
+  transform: translateX(200%);
+}

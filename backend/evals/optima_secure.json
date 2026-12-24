@@ -1,0 +1,19 @@
+{
+  "policy": "my: Optima Secure",
+  "questions": [
+    {"question": "Is knee replacement surgery covered?", "status": ["answered"], "pages": [28, 29], "words": ["24"]},
+    {"question": "I already have diabetes. When can I claim for it?", "status": ["answered"], "pages": [28], "words": ["36"]},
+    {"question": "Is pregnancy and delivery covered?", "status": ["answered"], "pages": [32], "words": []},
+    {"question": "Will they pay for cataract surgery in my first year?", "status": ["answered"], "pages": [28, 29], "words": ["24"]},
+    {"question": "Can I get a nose job to improve my looks?", "status": ["answered"], "pages": [31], "words": []},
+    {"question": "I caught dengue 10 days after buying the policy. Will they pay?", "status": ["answered"], "pages": [30], "words": ["30"]},
+    {"question": "Is IVF treatment covered?", "status": ["answered"], "pages": [31], "words": []},
+    {"question": "Will they pay for my new spectacles?", "status": ["answered"], "pages": [32], "words": []},
+    {"question": "For how many days before admission are my tests and medicines paid?", "status": ["answered"], "pages": [13], "words": ["60"]},
+    {"question": "What is the room rent limit?", "status": ["answered"], "pages": [[25, 50]], "words": ["1%"]},
+    {"question": "How quickly must I inform the company after an emergency admission?", "status": ["answered"], "pages": [41], "words": ["24"]},
+    {"question": "I changed my mind after buying. Can I return the policy?", "status": ["answered"], "pages": [35], "words": ["30"]},
+    {"question": "How much is the yearly premium for a 30 year old?", "status": ["not_found"], "pages": [], "words": []},
+    {"question": "Is Apollo Hospital in Bengaluru a network hospital?", "status": ["not_found"], "pages": [], "words": []}
+  ]
+}
