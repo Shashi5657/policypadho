@@ -249,3 +249,7 @@ Type keys into the host's own settings page, never into the code.
   <b>ClauseWise explains documents. It doesn't sell, rank or recommend insurance.</b><br>
   It isn't connected to any insurer, and an answer is not a final coverage decision.
 </p>
+
+<p align="center">
+  More of my work: <a href="https://shashis-portfolio.netlify.app">Portfolio</a> · <a href="https://github.com/Shashi5657/tic-tac-toe">Game Hub</a>
+</p>
