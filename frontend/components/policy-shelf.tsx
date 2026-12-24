@@ -8,7 +8,10 @@ import { useApp } from "./app-provider";
 import { FavouriteButton } from "./favourite-button";
 
 const SAMPLE_INSURER = "Example General";
-const COMING_NEXT = ["Star Health", "Niva Bupa", "Care Health", "ICICI Lombard"];
+const COMING_NEXT = {
+  health: ["Star Health", "ICICI Lombard"],
+  term: ["HDFC Life", "ICICI Prudential Life"],
+};
 
 // Solid cover colours, like the coloured folders in an insurance office.
 const COVERS = ["bg-pen text-white", "bg-exclusion text-white", "bg-covered text-white", "bg-night text-white"];
@@ -75,26 +78,9 @@ export function PolicyShelf({ policies }: { policies: Policy[] | null }) {
                     ))}
                   </ul>
                 )}
-                {tab === "health" ? (
-                  <p className="mt-12 text-lg text-ink-soft">
-                    Being added next: {COMING_NEXT.join(", ")}.
-                  </p>
-                ) : (
-                  shown.length === 0 && (
-                    <div className="grid gap-6 bg-desk px-6 py-12 sm:px-10 md:grid-cols-[1fr_auto] md:items-center">
-                      <p className="max-w-[46ch] text-xl leading-relaxed">
-                        Term policies are not in the library yet. If you have one, you can upload it and
-                        ask about it today.
-                      </p>
-                      <Link
-                        href="/your-policy"
-                        className="w-fit rounded-full bg-solid px-6 py-3.5 font-semibold text-on-solid transition-transform hover:-translate-y-0.5"
-                      >
-                        Upload a term policy
-                      </Link>
-                    </div>
-                  )
-                )}
+                <p className="mt-12 text-lg text-ink-soft">
+                  Being added next: {COMING_NEXT[tab].join(", ")}.
+                </p>
               </>
             )}
           </motion.div>

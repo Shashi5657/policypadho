@@ -19,7 +19,10 @@ HEADING = re.compile(
     r"|(?i:add[- ]?on|optional)\b.{0,12}\b(?i:covers?|benefits?)\s*:?"
     r"|\d{1,2}(?:\.\d{1,2})+\.?\s*[A-Z].*"
     r"|\d{1,2}\.\s*[A-Z].*"
-    r"|[A-Z]\.\s+[A-Z].*)$"
+    r"|[A-Z]\.\s+[A-Z].*"
+    # "IV. Maturity Benefit", but not "II. The following are excluded": those are mostly list items,
+    # so every word must start with a capital, except small ones.
+    r"|(?:I{2,3}|IV|VI{1,3}|IX)\.\s+[A-Z]\S*(?:\s+(?:[A-Z]\S*|and|or|of|for|the|to|in|on|with|a))*\s+[A-Z]\S*[^\s:])$"
 )
 # Lettered clauses inside a section: "o. Maternity: Code - Excl18". The title is optional.
 LETTERED = re.compile(r"^([a-z])\.\s+(?:([A-Z\d][^:]{2,70}):)?")
@@ -103,7 +106,7 @@ class _HeadingPath:
             parents = [".".join(parts[:n]) for n in range(1, len(parts))]
             self.last = [self.section, *(self.numbered[p] for p in parents if p in self.numbered), line]
             path = self.last
-        elif re.match(r"^[A-Z]\.\s", line) and not line.isupper():
+        elif re.match(r"^(?:[A-Z]|I{2,3}|IV|VI{1,3}|IX)\.\s", line) and not line.isupper():
             path = [*(self.last or [self.section]), line]  # "B. Specific Exclusions" inside 2.9
         else:
             # "SECTION C. EXCLUSIONS", or "E. WAITING PERIOD" in capitals: a new main section.

@@ -21,6 +21,17 @@
     {"policy": "Smart Term Plan Plus", "question": "If I am alive at the end of the term, do I get my money back?", "pages": [22], "clauses": ["No Maturity Benefit is provided for other Plan Variants"]},
     {"policy": "eShield Next", "question": "If I am alive at the end of the term, do I get my money back?", "pages": [[6, 31]], "clauses": []},
     {"policy": "eTouch II", "question": "If I am alive at the end of the term, do I get my money back?", "pages": [[8, 12]], "clauses": ["Return of Premium"]},
-    {"policy": "New Tech-Term", "question": "If I am alive at the end of the term, do I get my money back?", "pages": [7], "clauses": ["No Maturity Benefit shall be payable"]}
+    {"policy": "New Tech-Term", "question": "If I am alive at the end of the term, do I get my money back?", "pages": [7], "clauses": ["No Maturity Benefit shall be payable"]},
+    {"policy": "Care Supreme", "question": "I already have high blood pressure. When can I claim for it?", "pages": [34], "clauses": ["excluded until the expiry of 36 months"]},
+    {"policy": "Care Supreme", "question": "I caught dengue 10 days after buying the policy. Will they pay?", "pages": [35], "clauses": ["within 30 days from the first policy commencement date"]},
+    {"policy": "Care Supreme", "question": "Is my wife's delivery covered?", "pages": [39], "clauses": ["expenses traceable to childbirth"]},
+    {"policy": "Care Supreme", "question": "I changed my mind after buying. Can I return the policy?", "pages": [47], "clauses": ["Free Look Period"]},
+    {"policy": "ReAssure 3.0", "question": "I have diabetes. How long do I wait before claiming for it?", "pages": [30], "clauses": ["excluded until the expiry of 36 months"]},
+    {"policy": "ReAssure 3.0", "question": "Do I have to wait before my cataract operation?", "pages": [30], "clauses": ["until the expiry of 24 months"]},
+    {"policy": "ReAssure 3.0", "question": "I changed my mind after buying. Can I return the policy?", "pages": [34], "clauses": ["free look period of thirty days"]},
+    {"policy": "Sampoorna Raksha Promise", "question": "If I take my own life in the first year, what does my family get?", "pages": [[23, 24]], "clauses": ["at least 80% of the Total Premiums Paid"]},
+    {"policy": "Sampoorna Raksha Promise", "question": "I forgot to pay my monthly premium. How many days do I still have?", "pages": [[1, 28]], "clauses": []},
+    {"policy": "Sampoorna Raksha Promise", "question": "I changed my mind after buying. Can I return the policy?", "pages": [27], "clauses": ["right to cancel the policy"]},
+    {"policy": "Sampoorna Raksha Promise", "question": "If I am alive at the end of the term, do I get my money back?", "pages": [20], "clauses": ["Maturity benefit is payable"]}
   ]
 }

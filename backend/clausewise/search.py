@@ -43,13 +43,16 @@ def find_relevant(document_id: UUID, question: str) -> list[FoundChunk]:
             CANDIDATES,
         ),
     ]
-    for pattern, terms in POLICY_WORDS.items():
-        if re.search(pattern, question.lower()):
-            rankings.append(nearest_chunks(document_id, embed_query(terms), CANDIDATES))
+    topics = [
+        nearest_chunks(document_id, embed_query(terms), CANDIDATES)
+        for pattern, terms in POLICY_WORDS.items() if re.search(pattern, question.lower())
+    ]
 
     picked: dict[int, FoundChunk] = {}
     size = 0
-    ranked = _combine(rankings)
+    # The best clause of a topic comes first, or it could lose its place to clauses in more lists.
+    ranked = [topic[0] for topic in topics if topic]
+    ranked += [c for c in _combine([*rankings, *topics]) if c not in ranked]
     clauses = clauses_named(document_id, list({c.heading for c in ranked if c.heading}))
     tables = _table_rows(document_id, ranked)
     for best in ranked:

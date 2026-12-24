@@ -28,6 +28,12 @@ def test_a_letter_with_a_title_in_capitals_starts_a_new_section():
     assert headings["Wait 24 months"] == "E. WAITING PERIOD"
 
 
+def test_roman_numbers_are_headings_only_with_a_title():
+    text = "4. Benefits\nI. Death Benefit\nPaid on death\nIV. Maturity Benefit\nPaid at the end\nII. The following are excluded\nWar"
+    headings = {c.text.split("\n")[-1]: c.heading for c in split_into_chunks([Page(1, text)])}
+    assert headings == {"Paid on death": "4. Benefits > I. Death Benefit", "War": "4. Benefits > IV. Maturity Benefit"}
+
+
 def test_heading_continues_on_the_next_page():
     chunks = split_into_chunks([Page(1, "4.1 Exclusions\nFirst part"), Page(2, "second part")])
     assert [(c.page, c.heading) for c in chunks] == [(1, "4.1 Exclusions"), (2, "4.1 Exclusions")]
