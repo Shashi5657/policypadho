@@ -1,10 +1,13 @@
 """Makes small PDFs for the tests. The insurer and the policy are invented."""
 
+from datetime import UTC, datetime
+
 from fpdf import FPDF
 
 
 def make_pdf(pages: list[str]) -> bytes:
     pdf = FPDF()
+    pdf.set_creation_date(datetime(2026, 1, 1, tzinfo=UTC))  # so the same pages give the same file
     pdf.set_font("Helvetica", size=11)
     for text in pages:
         pdf.add_page()

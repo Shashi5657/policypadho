@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <!-- LIVE-LINK -->
+  <a href="https://clausewise-ruby.vercel.app"><img src="https://img.shields.io/badge/Try_it_live-2f43e0?style=for-the-badge" alt="Try it live"></a>
   <a href="#-run-it-in-4-steps"><img src="https://img.shields.io/badge/Run_it_in_4_steps-ffe14d?style=for-the-badge&logoColor=14163b" alt="Run it in 4 steps"></a>
   <a href="#-how-it-works"><img src="https://img.shields.io/badge/How_it_works-14163b?style=for-the-badge" alt="How it works"></a>
   <a href="#-does-it-get-the-answers-right"><img src="https://img.shields.io/badge/Accuracy-0b8059?style=for-the-badge" alt="Accuracy"></a>
