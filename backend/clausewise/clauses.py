@@ -18,12 +18,11 @@ HEADING = re.compile(
     r"^(?:(?i:section|part|clause|chapter|annexure)\s+[A-Z\d]{1,3}\b[.:\s-]*(?:[A-Z].*)?"
     r"|(?i:add[- ]?on|optional)\b.{0,12}\b(?i:covers?|benefits?)\s*:?"
     r"|\d{1,2}(?:\.\d{1,2})+\.?\s*[A-Z].*"
-    r"|\d{1,2}\.\s*[A-Z].*"
-    r"|[A-Z]\.\s+[A-Z].*"
-    # "IV. Maturity Benefit", but not "II. The following are excluded": those are mostly list items,
-    # so every word must start with a capital, except small ones.
-    r"|(?:I{2,3}|IV|VI{1,3}|IX)\.\s+[A-Z]\S*(?:\s+(?:[A-Z]\S*|and|or|of|for|the|to|in|on|with|a))*\s+[A-Z]\S*[^\s:])$"
+    r"|\d{1,2}\.\s*(?:[A-Z]|\d+[- ][Dd]ay).*)$"
 )
+# "B. Specific Exclusions" and "IV. Maturity Benefit". Many sentences and list items start the same way.
+LETTER = re.compile(r"^([A-Z]|I{2,3}|IV|VI{1,3}|IX)\.\s+([A-Z].*)$")
+SMALL_WORDS = {"and", "or", "of", "for", "the", "to", "in", "on", "with", "under", "by", "a", "applicable"}
 # Lettered clauses inside a section: "o. Maternity: Code - Excl18". The title is optional.
 LETTERED = re.compile(r"^([a-z])\.\s+(?:([A-Z\d][^:]{2,70}):)?")
 
@@ -42,7 +41,20 @@ def is_heading(line: str) -> bool:
     # A long line, or one ending like a sentence or list item, is body text that happens to be numbered.
     if len(line) > 90 or line.endswith((".", ";", ",")):
         return False
+    if match := LETTER.match(line):
+        return _is_title(*match.groups())
     return bool(HEADING.match(line))
+
+
+def _is_title(mark: str, title: str) -> bool:
+    """In a title most words start with a capital: "Death Benefit", not "Expenses related to the..."."""
+    words = title.split()
+    if re.match(r"[A-Z]\.|No\.", title):  # "N. M. Joshi Marg" is an address, "S. No." a table
+        return False
+    lower = sum(word[0].islower() and word not in SMALL_WORDS for word in words)
+    if len(mark) > 1:  # II, III, IV...: often a list of illnesses, so be strict
+        return lower == 0 and len(words) > 1 and not title.endswith(":")
+    return lower <= 1 or len(title) <= 32
 
 
 def split_into_chunks(pages: list[Page]) -> list[Chunk]:
@@ -106,7 +118,7 @@ class _HeadingPath:
             parents = [".".join(parts[:n]) for n in range(1, len(parts))]
             self.last = [self.section, *(self.numbered[p] for p in parents if p in self.numbered), line]
             path = self.last
-        elif re.match(r"^(?:[A-Z]|I{2,3}|IV|VI{1,3}|IX)\.\s", line) and not line.isupper():
+        elif LETTER.match(line) and not line.isupper():
             path = [*(self.last or [self.section]), line]  # "B. Specific Exclusions" inside 2.9
         else:
             # "SECTION C. EXCLUSIONS", or "E. WAITING PERIOD" in capitals: a new main section.

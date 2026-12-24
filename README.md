@@ -217,7 +217,7 @@ cites the right pages.
 
 It's a small test on one policy, so it's a check, not a promise for every policy or model.
 
-**Search alone:** for 57 of 57 test questions across 11 real policies (6 health, 5 term), the right text reaches the AI.
+**Search alone:** for 72 of 72 test questions across 15 real policies (8 health, 7 term), the right text reaches the AI.
 Two of them failed at first and led to a fix.
 
 ```bash

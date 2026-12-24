@@ -10,6 +10,7 @@ from .store import FoundChunk, clauses_named, keyword_chunks, nearest_chunks, sa
 MAX_CHARS = 13000       # about 3,200 tokens; found every expected page in evals (9000 missed 3 of 20)
 WHOLE_CLAUSE_CHUNKS = 3  # a clause of up to this many chunks is read in full
 CANDIDATES = 10
+TOPIC_CHUNKS = 3         # of each topic below, always read: a waiting period often has two versions
 TABLE_ROWS_FOR = 2       # for the best clauses that have a row in the plan table, read it too
 
 # People and policies use different words for the same thing.
@@ -19,6 +20,8 @@ POLICY_WORDS = {
     r"\bcancel|money back|\brefund": "cancellation, free look period and refund of premium",
     r"\bpregnan|\bdelivery\b|\bbaby\b|childbirth": "maternity expenses",
     r"already have|\bexisting\b|\bdiabet|\bblood pressure\b": "pre-existing disease waiting period",
+    r"\b(day|week)s? (after|of|from)\b|\b(just|recently) bought\b|\bsoon after\b":
+        "30-day waiting period: illness within 30 days from the first policy commencement date",
     r"\bcomplain|\breject|\bunhappy\b": "grievance redressal and insurance ombudsman",
     r"\b(late|forgot|forget|miss|missed)\b.*\b(pay|payment|premium|renew|renewal)\b":
         "grace period and renewal",
@@ -50,8 +53,8 @@ def find_relevant(document_id: UUID, question: str) -> list[FoundChunk]:
 
     picked: dict[int, FoundChunk] = {}
     size = 0
-    # The best clause of a topic comes first, or it could lose its place to clauses in more lists.
-    ranked = [topic[0] for topic in topics if topic]
+    # The best of each topic comes first, or it could lose its place to clauses in more lists.
+    ranked = _combine([topic[:TOPIC_CHUNKS] for topic in topics])
     ranked += [c for c in _combine([*rankings, *topics]) if c not in ranked]
     clauses = clauses_named(document_id, list({c.heading for c in ranked if c.heading}))
     tables = _table_rows(document_id, ranked)

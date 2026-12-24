@@ -8,10 +8,6 @@ import { useApp } from "./app-provider";
 import { FavouriteButton } from "./favourite-button";
 
 const SAMPLE_INSURER = "Example General";
-const COMING_NEXT = {
-  health: ["Star Health", "ICICI Lombard"],
-  term: ["HDFC Life", "ICICI Prudential Life"],
-};
 
 // Solid cover colours, like the coloured folders in an insurance office.
 const COVERS = ["bg-pen text-white", "bg-exclusion text-white", "bg-covered text-white", "bg-night text-white"];
@@ -78,9 +74,6 @@ export function PolicyShelf({ policies }: { policies: Policy[] | null }) {
                     ))}
                   </ul>
                 )}
-                <p className="mt-12 text-lg text-ink-soft">
-                  Being added next: {COMING_NEXT[tab].join(", ")}.
-                </p>
               </>
             )}
           </motion.div>
