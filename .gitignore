@@ -1,4 +1,8 @@
 .env
+.env.*
+!.env.example
+backend/.search-model/
+.vercel
 .venv/
 __pycache__/
 .pytest_cache/

@@ -9,7 +9,7 @@ import { PrivacyFacts } from "./privacy-facts";
 import { SiteHeader } from "./site-header";
 import { Workspace } from "./workspace";
 
-const MAX_MB = 10;
+const MAX_MB = 4;
 
 export function YourPolicy({ info }: { info: Info | null }) {
   const [file, setFile] = useState<File | null>(null);

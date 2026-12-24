@@ -232,14 +232,16 @@ password can't be reset. Small AI models make more mistakes than large ones.
 
 ## 🌍 Put it online
 
-| Part | Where | What to set |
-|---|---|---|
-| Database | Any PostgreSQL with pgvector, such as Neon | |
-| API | Any Docker host. [`render.yaml`](render.yaml) is ready for Render | `DATABASE_URL`, `LLM_API_KEY` |
-| Website | Vercel, with `frontend` as the root folder | `API_URL`, the address of the API |
+Free on [Vercel](https://vercel.com) (website and API) and [Neon](https://neon.com) (database).
 
-Type keys into the host's own settings page, never into the code. On a free plan the API sleeps when nobody uses it, so
-the first visit can take about a minute.
+1. **Database.** Create a project on Neon. Put its connection string in `backend/.env` as `ONLINE_DATABASE_URL=...`, then
+   copy your policies there: `cd backend` and `uv run python copy_policies.py`
+2. **API.** On Vercel, import this repository with **`backend`** as the root directory. Set `DATABASE_URL`, `LLM_PROVIDER`,
+   `LLM_MODEL`, `LLM_BACKUP_MODEL`, `LLM_API_KEY` and `PRODUCTION=1`.
+3. **Website.** Import the same repository again with **`frontend`** as the root directory. Set `API_URL` to the address of
+   the API.
+
+Type keys into the host's own settings page, never into the code.
 
 ---
 

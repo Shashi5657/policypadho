@@ -9,7 +9,7 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
-  output: "standalone", // a small server for Docker
+  output: process.env.VERCEL ? undefined : "standalone", // a small server for Docker
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];

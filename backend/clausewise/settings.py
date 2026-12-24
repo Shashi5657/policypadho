@@ -26,8 +26,9 @@ LLM_BASE_URL = os.getenv("LLM_BASE_URL") or ""  # only for a provider that llm.p
 
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"  # small, open, runs on this machine
 MODEL_CACHE = BACKEND_DIR / ".model-cache"
+MODEL_COPY = BACKEND_DIR / ".search-model"  # made by build.py, for hosts where nothing can be saved later
 
-MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+MAX_UPLOAD_BYTES = 4 * 1024 * 1024  # Vercel refuses requests above 4.5 MB
 MAX_PAGES = 200
 UPLOAD_LIFETIME_MINUTES = 60
 

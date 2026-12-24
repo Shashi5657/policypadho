@@ -36,7 +36,10 @@ def _pool() -> ConnectionPool:
     # Opening a connection is slow, so a few stay open and are shared, like pg.Pool in Node.
     pool = ConnectionPool(
         DATABASE_URL, min_size=1, max_size=5, timeout=5, open=True,
-        kwargs={"row_factory": dict_row}, configure=register_vector,
+        # Online, the database closes sleeping connections, so test one before using it. Its pooler
+        # shares connections between servers, so statements are not prepared on one of them.
+        check=ConnectionPool.check_connection,
+        kwargs={"row_factory": dict_row, "prepare_threshold": None}, configure=register_vector,
     )
     atexit.register(pool.close)
     return pool

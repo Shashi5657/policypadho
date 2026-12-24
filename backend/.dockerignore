@@ -6,3 +6,4 @@ __pycache__
 policies
 tests
 evals
+.search-model

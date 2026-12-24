@@ -6,13 +6,14 @@ import numpy as np
 from fastembed import TextEmbedding
 
 from .clauses import Chunk
-from .settings import EMBEDDING_MODEL, MODEL_CACHE
+from .settings import EMBEDDING_MODEL, MODEL_CACHE, MODEL_COPY
 
 
 @lru_cache(maxsize=1)
 def _model() -> TextEmbedding:
-    # Loaded once and reused. The first run downloads the model.
-    return TextEmbedding(EMBEDDING_MODEL, cache_dir=str(MODEL_CACHE))
+    # Loaded once and reused. The first run downloads the model, unless build.py already did.
+    copy = {"specific_model_path": str(MODEL_COPY)} if MODEL_COPY.is_dir() else {}
+    return TextEmbedding(EMBEDDING_MODEL, cache_dir=str(MODEL_CACHE), **copy)
 
 
 @lru_cache(maxsize=1)

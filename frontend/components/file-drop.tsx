@@ -34,7 +34,7 @@ export function FileDrop({ onFile, disabled }: { onFile: (file: File) => void; d
         <path d="M24 46V24m-8 8 8-8 8 8" fill="none" stroke="currentColor" strokeWidth="4" />
       </svg>
       <span className="text-xl font-bold">Drop your policy PDF here</span>
-      <span className="text-base">or click to choose a file, up to 10 MB</span>
+      <span className="text-base">or click to choose a file, up to 4 MB</span>
       <input
         id={id}
         type="file"

@@ -20,6 +20,12 @@ dependencies = [
 [project.scripts]
 clausewise = "clausewise.cli:main"
 
+[tool.vercel]
+entrypoint = "clausewise.api:app"
+
+[tool.vercel.scripts]
+build = "python build.py"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
