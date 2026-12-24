@@ -12,8 +12,11 @@ from .settings import EMBEDDING_MODEL, MODEL_CACHE, MODEL_COPY
 @lru_cache(maxsize=1)
 def _model() -> TextEmbedding:
     # Loaded once and reused. The first run downloads the model, unless build.py already did.
-    copy = {"specific_model_path": str(MODEL_COPY)} if MODEL_COPY.is_dir() else {}
-    return TextEmbedding(EMBEDDING_MODEL, cache_dir=str(MODEL_CACHE), **copy)
+    if MODEL_COPY.is_dir():
+        # cache_dir too: otherwise a cache folder is created, which Vercel does not allow.
+        folder = str(MODEL_COPY)
+        return TextEmbedding(EMBEDDING_MODEL, cache_dir=folder, specific_model_path=folder)
+    return TextEmbedding(EMBEDDING_MODEL, cache_dir=str(MODEL_CACHE))
 
 
 @lru_cache(maxsize=1)
