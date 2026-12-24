@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://clausewise-ruby.vercel.app"><img src="https://img.shields.io/badge/Try_it_live-2f43e0?style=for-the-badge" alt="Try it live"></a>
+  <a href="https://policypadho.vercel.app"><img src="https://img.shields.io/badge/Try_it_live-2f43e0?style=for-the-badge" alt="Try it live"></a>
   <a href="#-run-it-in-4-steps"><img src="https://img.shields.io/badge/Run_it_in_4_steps-ffe14d?style=for-the-badge&logoColor=14163b" alt="Run it in 4 steps"></a>
   <a href="#-how-it-works"><img src="https://img.shields.io/badge/How_it_works-14163b?style=for-the-badge" alt="How it works"></a>
   <a href="#-does-it-get-the-answers-right"><img src="https://img.shields.io/badge/Accuracy-0b8059?style=for-the-badge" alt="Accuracy"></a>
@@ -69,8 +69,8 @@ free API key from [Groq](https://console.groq.com/keys).
 **1. Get the code**
 
 ```bash
-git clone https://github.com/Shashi5657/clausewise.git
-cd clausewise
+git clone https://github.com/Shashi5657/policypadho.git
+cd policypadho
 ```
 
 **2. Add your key.** Copy `backend/.env.example` to `backend/.env` and put your key after `LLM_API_KEY=`
